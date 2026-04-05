@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Guardian AI Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- HEADER -->
+        <header class="header glass">
+            <div class="logo">
+                <i class="fa-solid fa-shield-dog"></i>
+                <h1>Smart Guardian</h1>
+                <span class="badge" id="header-badge">AI SYSTEM ACTIVE</span>
+            </div>
+            <div class="status-bar">
+                <div class="status-item"><i class="fa-solid fa-satellite-dish"></i> GPS Active</div>
+                <div class="status-item"><i class="fa-solid fa-wifi"></i> Uplink Connected</div>
+                <div class="status-item" id="global-alert-status"><i class="fa-solid fa-check-circle"></i> System Safe</div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- LEFT SCENARIOS & TELEMETRY -->
+            <aside class="sidebar glass">
+                <h3><i class="fa-solid fa-layer-group"></i> Scenarios</h3>
+                <button class="scenario-btn active" data-scenario="safe">
+                    <i class="fa-solid fa-child"></i> 1. Safe Commute
+                </button>
+                <button class="scenario-btn" data-scenario="attack">
+                    <i class="fa-solid fa-dog"></i> 2. Dog Approaching
+                </button>
+                <button class="scenario-btn" data-scenario="ultrasonic">
+                    <i class="fa-solid fa-wave-square"></i> 3. Ultrasonic Firing
+                </button>
+
+                <div class="telemetry glass-panel">
+                    <h4>Target Telemetry</h4>
+                    <div class="data-row">
+                        <span>Threat Distance:</span>
+                        <strong id="dist-val">-- m</strong>
+                    </div>
+                    <div class="data-row">
+                        <span>Threat Level:</span>
+                        <strong id="threat-val" class="safe-text">SAFE</strong>
+                    </div>
+                    
+                    <h4>Ultrasonic Emitter</h4>
+                    <div class="data-row">
+                        <span>Status:</span>
+                        <strong id="ultra-status">STANDBY</strong>
+                    </div>
+                    <div class="data-row">
+                        <span>Frequency:</span>
+                        <strong id="ultra-freq">0 kHz</strong>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="ultra-bar" style="width: 0%; background-color: var(--color-safe);"></div>
+                    </div>
+                    <div class="data-row">
+                        <span>Intensity:</span>
+                        <span id="ultra-pct">0%</span>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- CENTER CAMERA FEEDS -->
+            <section class="feeds">
+                <!-- PRIMARY FEED: THERMAL -->
+                <div class="primary-feed glass">
+                    <div class="feed-header">
+                        <span><i class="fa-solid fa-fire-flame-curved"></i> AI Biometric Thermal Vision</span>
+                        <div class="rec-indicator" id="rec-1">SCANNING</div>
+                    </div>
+                    <div class="cam-view thermal-view" id="thermal-cam">
+                        <!-- Elements -->
+                        <div class="dog-dot hidden" id="th-dog"></div>
+                        <div class="ultra-waves hidden" id="th-waves"></div>
+                        <!-- Bounding Boxes -->
+                        <div class="bounding-box dog-box hidden" id="bb-th-dog"><span class="bb-label">CANINE 94%</span></div>
+                        
+                        <div class="scan-line"></div>
+                        <div class="overlay-text">AI DETECT: <span id="ai-detect-txt">HUMAN ONLY</span></div>
+                    </div>
+                </div>
+
+                <div class="secondary-feeds">
+                    <!-- STREET CAM -->
+                    <div class="feed-container glass small-feed">
+                        <div class="feed-header">
+                            <span><i class="fa-solid fa-cube"></i> Live Scenario Simulation</span>
+                            <div class="rec-indicator" id="rec-2">SIM</div>
+                        </div>
+                        <div class="cam-view street-view" id="street-cam">
+                            <i class="fa-solid fa-street-view env-icon"></i>
+                            <div class="child-icon" id="st-child"><i class="fa-solid fa-person-walking"></i></div>
+                            <div class="dog-icon hidden" id="st-dog"><i class="fa-solid fa-dog"></i></div>
+                            
+                            <!-- Bounding Boxes -->
+                            <div class="bounding-box child-box" id="bb-st-child"><span class="bb-label">HMN</span></div>
+                            <div class="bounding-box dog-box hidden" id="bb-st-dog"><span class="bb-label" id="st-dog-lbl">CAN</span></div>
+                        </div>
+                    </div>
+                    
+                    <!-- VIRTUAL MAP -->
+                    <div class="feed-container glass small-feed">
+                        <div class="feed-header">
+                            <span><i class="fa-solid fa-crosshairs"></i> GPS Radar Tracker</span>
+                        </div>
+                        <div class="cam-view radar" id="radar-map">
+                            <div class="radar-sweep"></div>
+                            <div class="map-grid"></div>
+                            <div class="radar-dot child-blip" id="map-child"></div>
+                            <div class="radar-dot dog-blip hidden" id="map-dog"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RIGHT ANALYTICS -->
+            <aside class="analytics-sidebar glass">
+                <h3><i class="fa-solid fa-chart-line"></i> Deep Analytics</h3>
+                
+                <div class="glass-panel">
+                    <h4>AI Threat Analysis</h4>
+                    <div class="data-row">
+                        <span>Target Velocity:</span>
+                        <strong id="vel-val" class="safe-text">0.0 m/s</strong>
+                    </div>
+                    <div class="data-row">
+                        <span>Risk Probability:</span>
+                        <strong id="risk-val" class="safe-text">MINIMAL 5%</strong>
+                    </div>
+                </div>
+
+                <div class="glass-panel">
+                    <h4>Hardware Health</h4>
+                    <div class="data-row">
+                        <span>Core Battery:</span>
+                        <strong style="color:var(--color-safe)">92%</strong>
+                    </div>
+                    <div class="data-row">
+                        <span>Camera Array:</span>
+                        <strong class="safe-text">OPTIMAL</strong>
+                    </div>
+                    <div class="data-row">
+                        <span>Emitter Relay:</span>
+                        <strong id="hw-emitter" class="safe-text">READY</strong>
+                    </div>
+                </div>
+                
+                <div class="glass-panel terminal-wrapper">
+                    <h4>AI Kernel Logs</h4>
+                    <div class="terminal" id="terminal-output">
+                        <div class="term-line">[SYS] Booting Guardian Core v2.1...</div>
+                        <div class="term-line">[AI] Neural Engine online.</div>
+                        <div class="term-line">[SENS] Calibrating Thermal sensors... OK</div>
+                    </div>
+                </div>
+                
+                <div class="glass-panel">
+                    <h4>Ultrasonic Frequency Output</h4>
+                    <div class="spectrograph" id="spectro">
+                        <!-- Bars dynamically added by JS -->
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- PARENT APP NOTIFICATION -->
+        <div class="parent-phone" id="parent-alert">
+            <div class="phone-screen">
+                <div class="phone-alert-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                <div class="phone-message">
+                    <strong>CRITICAL ALERT!</strong><br>
+                    Aggressive stray dog detected near your child.<br>
+                    Ultrasonic defense arming. GPS location live.
+                </div>
+                <button class="phone-btn">View Live Tracking</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="simulation.js"></script>
+</body>
+</html>
